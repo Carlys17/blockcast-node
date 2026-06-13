@@ -1,0 +1,32 @@
+datadir = "/root/.blockcast"
+network  = "testnet"
+
+[node]
+key     = "/root/.blockcast/node.key"
+moniker = "carlys-beacon"
+region  = "auto"   # detected via ipinfo
+
+[gateway]
+listen = "0.0.0.0:8443"
+tls    = "auto"   # uses ACME if a domain is set
+
+[cache]
+dir          = "/root/.blockcast/cache"
+max_size_gb  = 200
+ttl_default  = "24h"
+content_types = [
+  "video/", "image/", "application/x-mpegURL", "application/dash+xml",
+  "application/vnd.apple.mpegurl",
+]
+
+[rpc]
+listen   = "127.0.0.1:8233"
+user     = "bc"
+password = "CHANGE_ME"
+
+[telemetry]
+prometheus_listen = "127.0.0.1:9101"
+
+[log]
+level = "info"
+file  = "/var/log/blockcast-node.log"
